@@ -1,6 +1,6 @@
 # Guia de Alimentos Éticos: conteúdo completo
 
-Todo o conteúdo do guia em https://ethicalfood.biblioverse.org/pt/ em Markdown simples. Conteúdo atualizado em 2026-11-22.
+Todo o conteúdo do guia em https://ethicalfood.biblioverse.org/pt/ em Markdown simples. Conteúdo atualizado em 2026-11-24.
 
 Estar na lista não é um selo: as empresas não são avaliadas uma a uma, e algumas são grupos diversificados que também vendem produtos de origem animal.
 
@@ -256,6 +256,7 @@ https://ethicalfood.biblioverse.org/pt/livros.html
 - **Plano de Ensino para Disciplinas em Proteínas Alternativas**, The Good Food Institute Brasil (2023): Modelo conceitual para disciplinas universitárias. <https://gfi.org.br/wp-content/uploads/2023/04/Plano-de-Ensino-para-Disciplinas-em-Proteinas-Alternativas-Modelo-Conceitual.pdf>
 - **Mapa do Setor de Proteínas Alternativas**, The Good Food Institute Brasil (2023): Mapa do setor no Brasil. <https://gfi.org.br/wp-content/uploads/2023/02/Mapa-do-Setor-de-Proteinas-Alternativas_GFI-Brasil.pdf>
 - **Key Terms in Cellular Agriculture**, Cellular Agriculture Australia (2023): Guia de linguagem com termos preferidos e não preferidos. <https://assets-global.website-files.com/641400f02d9306cbd4fb3f94/65659be903ceedf3aaedc231_Language%20Guide%20V1.0.docx%20(1).pdf>
+- **The Changing Landscape of Protein Production**, AgriFutures Australia, Australian Farm Institute (2020): Oportunidades e desafios das proteínas alternativas para a agricultura australiana, estimadas em 3,1 bilhões de dólares australianos até 2030. <https://agrifutures.com.au/product/alternative-proteins>
 - **Glossário de Carne Cultivada**, The Good Food Institute Brasil (2020): Glossário técnico bilíngue, português e inglês. <https://gfi.org.br/wp-content/uploads/2022/10/Glossario-Carne-Cultivada_GFI-Brasil.pdf>
 - **Meat: the Future series. Alternative Proteins**, World Economic Forum, Oxford Martin School (University of Oxford) (2019): Defende que o consumo de carne da América do Norte e da Europa, estendido a 10 bilhões de pessoas, é incompatível com as metas da ONU para clima e meio ambiente, e mapeia as alternativas de proteína. <https://drive.google.com/file/d/1lGiWZYxTaVJRGWpuhsWLxa1ACIPphhMq/view>
 - **Formulating With Animal-Free Ingredients**, Institute of Food Technologists (2019): Notas práticas sobre formulação. <https://gfi.org/wp-content/uploads/2021/01/IFTJune2019Animalfreeformulations.pdf>
