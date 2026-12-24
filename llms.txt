@@ -1,6 +1,6 @@
 # Ethical Food Guide
 
-> A bilingual directory of 2,260 alternative protein companies in 71 countries (plant-based, cultivated and fermentation), with the organizations, reasons, books and glossary of food made without animal suffering.
+> A bilingual directory of 2,255 alternative protein companies in 71 countries (plant-based, cultivated and fermentation), with the organizations, reasons, books and glossary of food made without animal suffering.
 
 The Ethical Food Guide (Guia de Alimentos Éticos in Portuguese) is a free, independent project, part of BiblioVerse. English lives at the root and Brazilian Portuguese at /pt/. Company data comes from the Good Food Institute's public company database and the author's own spreadsheet; spreadsheet rows are reviewed one by one and the ones not yet confirmed are marked "under review". Being listed is not an endorsement, and some companies are diversified groups that also sell animal products. The directory is built with JavaScript, so its full content is also published below as Markdown and JSON.
 
@@ -12,7 +12,7 @@ The Ethical Food Guide (Guia de Alimentos Éticos in Portuguese) is a free, inde
 
 ## Pages
 
-- [Ethical Food Guide: the alternative protein directory](https://ethicalfood.biblioverse.org/): A directory and map of 2,260 alternative protein companies in 71 countries: plant-based and cultivated meat, fermentation and more.
+- [Ethical Food Guide: the alternative protein directory](https://ethicalfood.biblioverse.org/): A directory and map of 2,255 alternative protein companies in 71 countries: plant-based and cultivated meat, fermentation and more.
 - [Alternative protein organizations](https://ethicalfood.biblioverse.org/organizations.html): Nonprofits, research centers, trade bodies and universities advancing alternative proteins and cellular agriculture worldwide, such as GFI and New Harvest.
 - [Alternative protein timeline](https://ethicalfood.biblioverse.org/timeline.html): Milestones of alternative proteins: from the first cultivated burger to approvals in Singapore, the US, Israel and Australia, and the bans.
 - [Reasons to consider cellular agriculture](https://ethicalfood.biblioverse.org/reasons.html): Why consider cellular agriculture: potential benefits for health, land, water, climate, animals, people and the economy, with caveats about the projections.
@@ -21,7 +21,7 @@ The Ethical Food Guide (Guia de Alimentos Éticos in Portuguese) is a free, inde
 
 ## Em português
 
-- [Guia de Alimentos Éticos: o diretório das proteínas alternativas](https://ethicalfood.biblioverse.org/pt/): Diretório e mapa de 2.260 empresas de proteínas alternativas em 71 países: carne vegetal, carne cultivada, fermentação e mais.
+- [Guia de Alimentos Éticos: o diretório das proteínas alternativas](https://ethicalfood.biblioverse.org/pt/): Diretório e mapa de 2.255 empresas de proteínas alternativas em 71 países: carne vegetal, carne cultivada, fermentação e mais.
 - [Organizações de proteínas alternativas](https://ethicalfood.biblioverse.org/pt/organizacoes.html): ONGs, centros de pesquisa, associações e universidades que impulsionam as proteínas alternativas e a agricultura celular no mundo, como GFI e New Harvest.
 - [Linha do tempo das proteínas alternativas](https://ethicalfood.biblioverse.org/pt/linha-do-tempo.html): Os marcos das proteínas alternativas: do primeiro hambúrguer cultivado às aprovações em Singapura, EUA, Israel e Austrália, e às proibições.
 - [Razões para considerar a agricultura celular](https://ethicalfood.biblioverse.org/pt/razoes.html): Por que considerar a agricultura celular: potenciais benefícios para saúde, terra, água, clima, animais, pessoas e economia, com ressalvas sobre as projeções.
