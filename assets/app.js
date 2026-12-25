@@ -40,16 +40,17 @@
     'Soy':'Soja','Pea':'Ervilha','Coconut':'Coco','Wheat':'Trigo','Oat':'Aveia','Almond':'Amêndoa','Rice':'Arroz','Cashew':'Caju','Chickpea':'Grão-de-bico','Potato':'Batata','Fava bean':'Fava','Yeast':'Levedura','Algae':'Algas','Sunflower':'Girassol','Mushrooms':'Cogumelos','Lentils':'Lentilha','Microalgae':'Microalgas','Hemp':'Cânhamo','Tapioca':'Tapioca','Mycoprotein':'Micoproteína','Seaweed':'Algas marinhas','Lupine':'Tremoço','Mung bean':'Feijão-mungo','Corn':'Milho','Mycelium':'Micélio','Quinoa':'Quinoa','Fungi':'Fungos','Omega-3':'Ômega-3','White bean':'Feijão-branco','Canola':'Canola'
   } : {};
   const label = v => L[v] || v;
+  const EN = pt ? ' lang="en"' : ''; // descriptions are in English on both versions
   const S = pt ? {
     category:'Categoria',focus:'Foco',region:'Região de atuação',market:'Mercado',type:'Tipo de empresa',tech:'Tecnologia',product:'Produto',animal:'Animal de referência',ingredient:'Ingrediente',source:'Origem dos dados',country:'País',year:'Fundação',
     filters:'Filtros',clear:'Limpar',close:'Fechar',all:'Todos os países',spec:'Especializada',div:'Diversificada',gfi:'Base do GFI',sheet:'Planilha do projeto (em revisão)',
     company:'Empresa',hq:'Sede',founded:'Fundação',companies:'empresas',countries:'países',plant:'à base de plantas',cult:'cultivadas',ferm:'fermentação',from:'de',to:'até',
-    of:'de',showing:'Mostrando',none:'Nenhuma empresa com esses filtros.',review:'em revisão',site:'Site',founders:'Fundadores',alt:'Outros nomes',reviewNote:'Dado da planilha do projeto, ainda em revisão.',mapHint:'Clique em um círculo para filtrar por país.',mapOn:'Filtrando por',diversified:'Classificada pelo GFI como diversificada: não atua só em proteínas alternativas.',noDesc:'',noCountry:'sem país informado'
+    of:'de',showing:'Mostrando',none:'Nenhuma empresa com esses filtros.',review:'em revisão',site:'Site',founders:'Fundadores',alt:'Outros nomes',reviewNote:'Dado da planilha do projeto, ainda em revisão.',offlineNote:'Em revisão: o site estava fora do ar na última conferência, e a atividade atual não foi confirmada.',mapHint:'Clique em um círculo para filtrar por país.',mapOn:'Filtrando por',diversified:'Classificada pelo GFI como diversificada: não atua só em proteínas alternativas.',noDesc:'',noCountry:'sem país informado'
   } : {
     category:'Category',focus:'Focus',region:'Operating region',market:'Market',type:'Company type',tech:'Technology',product:'Product',animal:'Animal analog',ingredient:'Ingredient',source:'Data source',country:'Country',year:'Founded',
     filters:'Filters',clear:'Clear',close:'Close',all:'All countries',spec:'Specialized',div:'Diversified',gfi:'GFI database',sheet:'Project spreadsheet (under review)',
     company:'Company',hq:'HQ',founded:'Founded',companies:'companies',countries:'countries',plant:'plant-based',cult:'cultivated',ferm:'fermentation',from:'from',to:'to',
-    of:'of',showing:'Showing',none:'No companies match these filters.',review:'under review',site:'Website',founders:'Founders',alt:'Other names',reviewNote:'Data from the project spreadsheet, still under review.',mapHint:'Click a circle to filter by country.',mapOn:'Filtering by',diversified:'Classified by GFI as diversified: not exclusively focused on alternative proteins.',noDesc:'',noCountry:'country not given'
+    of:'of',showing:'Showing',none:'No companies match these filters.',review:'under review',site:'Website',founders:'Founders',alt:'Other names',reviewNote:'Data from the project spreadsheet, still under review.',offlineNote:'Under review: the website was offline when we last checked, and current activity is not confirmed.',mapHint:'Click a circle to filter by country.',mapOn:'Filtering by',diversified:'Classified by GFI as diversified: not exclusively focused on alternative proteins.',noDesc:'',noCountry:'country not given'
   };
   const COLORS = {'Plant-based':'plant','Cultivated':'cult','Precision fermentation':'prec','Biomass fermentation':'bio','Fermentation-derived':'ferm','Traditional fermentation':'trad','Plant molecular farming':'mol','Blended':'blend'};
   const FACETS = [
@@ -160,7 +161,7 @@
     const rows = view.slice(0,limit);
     $('tbody').innerHTML = rows.length ? rows.map(c => {
       const cats = c.p.slice(0,2).map(p => `<span class="cat" style="--dc:var(--c-${COLORS[p]||'blend'})"><i class="dot"></i>${esc(label(p))}</span>`).join('');
-      return `<tr data-i="${c._i}"><td><button type="button" class="c-name">${esc(c.n)}${c.s==='j'&&!c.rv?`<span class="review">${S.review}</span>`:''}</button>${c.d?`<span class="c-desc">${esc(c.d)}</span>`:''}</td><td class="col-cat"><span class="cats">${cats}</span></td><td class="col-focus">${esc(c.f.slice(0,2).map(label).join(', '))}</td><td>${esc(country(c.c))}</td><td class="col-year num-c">${c.y||''}</td></tr>`;
+      return `<tr data-i="${c._i}"><td><button type="button" class="c-name">${esc(c.n)}${c.rv===0||c.s==='j'&&!c.rv?`<span class="review">${S.review}</span>`:''}</button>${c.d?`<span class="c-desc"${EN}>${esc(c.d)}</span>`:''}</td><td class="col-cat"><span class="cats">${cats}</span></td><td class="col-focus">${esc(c.f.slice(0,2).map(label).join(', '))}</td><td>${esc(country(c.c))}</td><td class="col-year num-c">${c.y||''}</td></tr>`;
     }).join('') : `<tr><td colspan="5" class="empty">${S.none}</td></tr>`;
     $('count').textContent = `${S.showing} ${fmt(rows.length)} ${S.of} ${fmt(view.length)}`;
     $('more').hidden = limit >= view.length;
@@ -172,8 +173,8 @@
     const list = (f,a) => (a&&a.length) ? a.map(f).map(esc).join(', ') : '';
     const place = [c.city,c.st,country(c.c)].filter(Boolean).join(', ');
     const d = $('drawer');
-    d.innerHTML = `<button type="button" class="x" aria-label="${S.close}">×</button><h2 id="drawerh">${esc(c.n)}</h2>${c.d?`<p>${esc(c.d)}</p>`:''}
-      ${c.s==='j'&&!c.rv?`<div class="flag">${S.reviewNote}</div>`:''}${c.t==='D'?`<div class="flag">${S.diversified}</div>`:''}
+    d.innerHTML = `<button type="button" class="x" aria-label="${S.close}">×</button><h2 id="drawerh">${esc(c.n)}</h2>${c.d?`<p${EN}>${esc(c.d)}</p>`:''}
+      ${c.rv===0?`<div class="flag">${S.offlineNote}</div>`:c.s==='j'&&!c.rv?`<div class="flag">${S.reviewNote}</div>`:''}${c.t==='D'?`<div class="flag">${S.diversified}</div>`:''}
       <dl>${row(S.category,list(label,c.p))}${row(S.focus,list(label,c.f))}${row(S.hq,esc(place))}${row(S.founded,c.y)}${row(S.founders,esc(c.fd))}${row(S.alt,esc(c.a))}${row(S.market,list(v=>v,c.m))}${row(S.tech,list(label,c.k))}${row(S.product,list(label,c.pt))}${row(S.animal,list(label,c.an))}${row(S.ingredient,list(label,c.i))}${row(S.region,list(label,c.r))}${row(S.source,c.s==='g'?S.gfi:c.s==='j'?S.sheet:'')}</dl>
       <div class="links">${/^https?:/.test(c.u||'')?`<a href="${esc(c.u)}" target="_blank" rel="noopener">${S.site} ↗</a>`:''}${/^https?:/.test(c.li||'')?`<a href="${esc(c.li)}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</div>`;
     d.hidden = false; $('scrim').hidden = false; d.focus(); d.scrollTop = 0;
